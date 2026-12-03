@@ -1,1 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17121f">
+<meta name="description" content="Nyx Store — escolha seu número e acompanhe os disponíveis.">
+<title>Nyx Store | Cartela</title>
+<style>
+:root{--bg:#100d15;--panel:#1b1523;--panel2:#241b30;--lilac:#c7a8f5;--lilac2:#a982df;--text:#f5efff;--muted:#c1b5ce;--line:#453653;--pink:#e8c9f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#332044 0,transparent 32%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+.wrap{width:min(100% - 32px,980px);margin:auto}.top{padding:18px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff17}.brand{font-weight:900;letter-spacing:2px;color:var(--lilac)}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--muted);font-size:.78rem}
+.hero{padding:58px 0 36px;text-align:center}.eyebrow{color:var(--lilac);letter-spacing:3px;text-transform:uppercase;font-size:.75rem;font-weight:700}.hero h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1;margin:14px 0;color:var(--text)}.hero h1 span{color:var(--lilac)}.hero p{max-width:660px;margin:18px auto;color:var(--muted);font-size:1.05rem}.decor{font-size:1.25rem;color:var(--lilac);letter-spacing:12px;margin-top:22px}
+.section{background:linear-gradient(145deg,#21192c,#18131f);border:1px solid var(--line);border-radius:22px;padding:24px;margin:20px 0;box-shadow:0 18px 45px #0003}.section h2{margin:0 0 12px;font-size:1.35rem}.section p{color:var(--muted);margin:8px 0}.small{font-size:.82rem;color:var(--muted)}
+.numbers{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-top:14px}.num{padding:9px 2px;border:1px solid var(--line);background:#17121f;color:var(--text);border-radius:9px;font-size:.78rem;cursor:pointer;min-width:0}.num.selected{background:var(--lilac);color:#1b1224;border-color:var(--lilac);font-weight:900}.num.reserved{background:#33283d;color:#a99bb5;border-color:#665674;opacity:1;cursor:not-allowed;text-decoration:line-through}.num:disabled{cursor:not-allowed}.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.legend span{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 9px}.legend .available{background:#17121f}.legend .chosen{background:var(--lilac);color:#1b1224}.legend .taken{background:#33283d;color:#a99bb5}
+.field{width:100%;background:#100d15;color:var(--text);border:1px solid var(--line);padding:12px;border-radius:11px;font:inherit;margin-top:6px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--lilac);color:#1b1224;border:0;border-radius:12px;padding:12px 17px;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none}.btn.secondary{background:transparent;color:var(--lilac);border:1px solid var(--lilac2)}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.statusline{min-height:1.3em}.admin-hidden{display:none}.choice{background:#17121f;border:1px solid var(--line);padding:15px;border-radius:15px;margin-top:12px}.choice strong{display:block;color:var(--lilac);margin-bottom:4px}.admin-list{max-height:190px;overflow:auto;word-break:break-word}.num:focus-visible,.btn:focus-visible{outline:2px solid white;outline-offset:2px}
+footer{text-align:center;color:var(--muted);padding:30px 0 45px;font-size:.85rem}
+@media(max-width:520px){.numbers{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.section{padding:18px}.hero{padding-top:42px}.num{padding:10px 1px}}
+</style>
+</head>
+<body>
+<header class="top wrap"><div class="brand">✦ NYX STORE</div><div class="pill">GÓTICO · GEEK · KAWAII</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">✦ um universo feito de detalhes ✦</div>
+<h1>NYX <span>STORE</span></h1>
+<p><strong>Bem-vindes ao cantinho da Nyx Store!</strong><br>Um espaço de acessórios, bijuterias e coisinhas geek, de anime, góticas e alternativas. Escolha um número disponível na cartela.</p>
+<div class="decor">☾　♱　✦　♱　☽</div>
+</section>
 
+<section class="section">
+<h2>🖤 Sobre a Nyx Store</h2>
+<p>A Nyx Store reúne tudo que amamos no universo alternativo: acessórios delicados, detalhes góticos, referências de anime e cultura geek, com um toque fofo e misterioso.</p>
+<p>Obrigada por fazer parte desse projetinho e apoiar o crescimento da nossa lojinha. 🖤</p>
+</section>
+
+<section class="section" id="cartela">
+<h2>✦ Escolha seu número</h2>
+<p>Toque em um número disponível para selecioná-lo. Depois, confirme sua escolha. Os números ocupados ficam marcados para todas as pessoas que acessarem o site.</p>
+<div class="small" id="stateStatus" role="status" aria-live="polite">Carregando números...</div>
+<div class="numbers" id="numbers" aria-label="Cartela com 300 números"></div>
+<div style="margin-top:16px">
+<label for="selectedNumber" class="small">Número selecionado</label>
+<input class="field" id="selectedNumber" readonly placeholder="Toque em um número disponível">
+</div>
+<div class="actions"><button class="btn" id="confirmNumber" type="button" disabled>Confirmar escolha</button></div>
+<div class="legend">
+<span class="available">Disponível</span><span class="chosen">Selecionado por você</span><span class="taken">Já escolhido</span>
+</div>
+<p class="small" id="reserveStatus" role="status" aria-live="polite">A cartela é compartilhada entre todos os visitantes.</p>
+<p class="small">Se outra pessoa confirmar o mesmo número primeiro, ele será bloqueado automaticamente e você poderá escolher outro.</p>
+</section>
+
+<section class="section">
+<h2>🖤 Obrigada por estar aqui!</h2>
+<p>Cada visita, compartilhamento e demonstração de carinho ajuda a Nyx Store a crescer. Fique à vontade para explorar e acompanhar as novidades.</p>
+<div class="decor">☾　✦　♡　✦　☽</div>
+</section>
+
+<section class="section admin-hidden" id="adminArea">
+<h2>⚙ Área administrativa</h2>
+<p>Acesse com sua senha para visualizar, marcar ou liberar números.</p>
+<div id="adminLogin">
+<label class="small" for="adminPassword">Senha administrativa</label>
+<input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="Sua senha" maxlength="200">
+<div class="actions"><button class="btn" id="adminLoginButton" type="button">Entrar</button></div>
+</div>
+<div id="adminPanel" class="admin-hidden">
+<div class="choice"><strong>Gerenciar números</strong>
+<label class="small" for="adminNumber">Número de 001 a 300</label>
+<input class="field" id="adminNumber" type="number" min="1" max="300" step="1" inputmode="numeric" placeholder="Ex.: 025">
+<div class="actions"><button class="btn" id="markNumber" type="button">Marcar como escolhido</button><button class="btn secondary" id="releaseNumber" type="button">Liberar número</button></div>
+</div>
+<div class="choice"><strong>Números escolhidos</strong><p class="small admin-list" id="occupiedList">Carregando...</p></div>
+<div class="actions"><button class="btn secondary" id="adminLogout" type="button">Sair da administração</button></div>
+</div>
+<p class="small statusline" id="adminStatus" role="status" aria-live="polite"></p>
+</section>
+</main>
+<footer class="wrap">NYX STORE · Feito com carinho, um detalhe de cada vez. 🖤<br><button class="btn secondary" id="adminToggle" type="button" style="margin-top:12px">Área administrativa</button></footer>
+<script>
+const grid=document.getElementById('numbers');
+let chosen='';
+let publicState={numbers:{}};
+let adminAuthenticated=false;
+const numberKey=n=>String(n).padStart(3,'0');
+
+for(let n=1;n<=300;n++){
+  const label=numberKey(n),b=document.createElement('button');
+  b.className='num';b.type='button';b.textContent=label;
+  b.setAttribute('aria-label','Escolher número '+label);
+  b.addEventListener('click',()=>{
+    if(b.disabled)return;
+    document.querySelectorAll('.num.selected').forEach(x=>x.classList.remove('selected'));
+    b.classList.add('selected');chosen=label;
+    document.getElementById('selectedNumber').value=chosen;
+    document.getElementById('confirmNumber').disabled=false;
+    document.getElementById('reserveStatus').textContent='Número '+chosen+' selecionado. Confirme para registrar.';
+  });
+  grid.appendChild(b);
+}
+
+async function loadState(showStatus=true){
+  const status=document.getElementById('stateStatus');
+  try{
+    const response=await fetch('/api/state',{cache:'no-store'});
+    if(!response.ok)throw new Error('Falha ao carregar os dados.');
+    publicState=await response.json();
+    document.querySelectorAll('.num').forEach(button=>{
+      const entry=publicState.numbers?.[button.textContent];
+      button.classList.remove('selected','reserved');
+      button.disabled=!!entry;
+      if(entry){button.classList.add('reserved');button.title='Número já escolhido';}
+      else{button.title='Disponível para escolha';if(chosen===button.textContent)button.classList.add('selected');}
+    });
+    if(chosen&&publicState.numbers?.[chosen]){
+      chosen='';document.getElementById('selectedNumber').value='';
+      document.getElementById('confirmNumber').disabled=true;
+      document.getElementById('reserveStatus').textContent='Esse número acabou de ser escolhido por outra pessoa. Escolha outro.';
+    }
+    if(showStatus)status.textContent='Cartela atualizada. Os números escolhidos são compartilhados entre os visitantes.';
+    if(adminAuthenticated)renderOccupied();
+  }catch(error){status.textContent='Não foi possível conectar ao servidor. Atualize a página em instantes.';}
+}
+
+document.getElementById('confirmNumber').addEventListener('click',async()=>{
+  if(!chosen)return;
+  const button=document.getElementById('confirmNumber'),status=document.getElementById('reserveStatus');
+  button.disabled=true;status.textContent='Registrando escolha...';
+  try{
+    const response=await fetch('/api/reserve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:chosen})});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Não foi possível registrar.');
+    status.textContent='Número '+chosen+' escolhido com sucesso!';
+    chosen='';document.getElementById('selectedNumber').value='';
+    await loadState(false);
+  }catch(error){status.textContent=error.message;button.disabled=false;await loadState(false);}
+});
+
+const adminArea=document.getElementById('adminArea');
+document.getElementById('adminToggle').addEventListener('click',()=>{
+  adminArea.classList.toggle('admin-hidden');
+  adminArea.scrollIntoView({behavior:'smooth',block:'start'});
+});
+async function adminRequest(action,data={}){
+  const response=await fetch('/api/admin?action='+encodeURIComponent(action),{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(data)});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||'Não foi possível concluir.');
+  return result;
+}
+function setAdminStatus(message){document.getElementById('adminStatus').textContent=message;}
+function renderOccupied(){
+  const entries=Object.keys(publicState.numbers||{}).sort((a,b)=>Number(a)-Number(b));
+  document.getElementById('occupiedList').textContent=entries.length?entries.join(' · '):'Nenhum número escolhido.';
+}
+function showAdminPanel(){
+  adminAuthenticated=true;document.getElementById('adminLogin').classList.add('admin-hidden');
+  document.getElementById('adminPanel').classList.remove('admin-hidden');renderOccupied();
+}
+document.getElementById('adminLoginButton').addEventListener('click',async()=>{
+  const password=document.getElementById('adminPassword').value;
+  try{await adminRequest('login',{password});document.getElementById('adminPassword').value='';showAdminPanel();setAdminStatus('Acesso administrativo autorizado.');}
+  catch(error){setAdminStatus(error.message);}
+});
+document.getElementById('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('adminLoginButton').click();});
+async function manageNumber(action){
+  const raw=document.getElementById('adminNumber').value;
+  if(raw===''||!Number.isInteger(Number(raw))||Number(raw)<1||Number(raw)>300){setAdminStatus('Informe um número entre 001 e 300.');return;}
+  try{
+    await adminRequest(action,{number:numberKey(Number(raw))});
+    setAdminStatus(action==='mark'?'Número marcado como escolhido.':'Número liberado.');
+    await loadState(false);
+  }catch(error){setAdminStatus(error.message);}
+}
+document.getElementById('markNumber').addEventListener('click',()=>manageNumber('mark'));
+document.getElementById('releaseNumber').addEventListener('click',()=>manageNumber('release'));
+document.getElementById('adminLogout').addEventListener('click',async()=>{
+  try{await adminRequest('logout');}catch{}
+  adminAuthenticated=false;document.getElementById('adminPanel').classList.add('admin-hidden');
+  document.getElementById('adminLogin').classList.remove('admin-hidden');setAdminStatus('Você saiu da administração.');
+});
+loadState();
+setInterval(()=>loadState(false),10000);
+</script>
+</body></html>
