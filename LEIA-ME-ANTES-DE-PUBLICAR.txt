@@ -1,0 +1,31 @@
+NYX STORE — 300 PONTOS — NETLIFY + GITHUB
+
+O QUE ESTA VERSÃO FAZ
+- Cartela clicável com exatamente 300 números: 001 a 300.
+- Seleção visual do número e botão para confirmar.
+- Reservas compartilhadas entre visitantes e atualizadas automaticamente.
+- Bloqueio no servidor contra duas pessoas reservarem o mesmo número.
+- Área administrativa com senha para marcar e liberar números.
+- Sem barra de meta, valor arrecadado ou porcentagem.
+- Visual preto, roxo e lilás da Nyx Store.
+
+IMPORTANTE
+Este pacote ainda precisa ser enviado ao GitHub e conectado ao Netlify. O ZIP sozinho não publica o site.
+As reservas usam Netlify Blobs, incluído como dependência. Não use Netlify Drop/arrastar e soltar: conecte um repositório Git para que as Functions sejam publicadas.
+
+PASSO A PASSO
+1. Extraia o ZIP.
+2. Envie TODO o conteúdo da pasta nyx_store_netlify_300 para um repositório GitHub. As pastas public e netlify, além de netlify.toml e package.json, devem ficar na raiz do repositório.
+3. No Netlify, escolha Add new project / Import an existing project e conecte o GitHub.
+4. Escolha o repositório. Build command: deixe vazio. Publish directory: public. Functions directory: netlify/functions (já configurado em netlify.toml).
+5. Antes do deploy, abra Project configuration > Environment variables e crie:
+   NYX_ADMIN_PASSWORD = uma senha exclusiva com pelo menos 12 caracteres.
+   NYX_SESSION_SECRET = um segredo aleatório com pelo menos 32 caracteres.
+   Não coloque esses valores no HTML ou no GitHub.
+6. Faça o deploy e espere o estado Published.
+7. Teste em dois navegadores/celulares: escolha um número no primeiro, aguarde a atualização no segundo e confirme que ele fica bloqueado.
+8. Teste a área administrativa: marque um número, libere-o e confirme que a cartela atualiza.
+
+A área administrativa fica no botão no rodapé. A senha é a que você cadastrou em NYX_ADMIN_PASSWORD.
+
+OBSERVAÇÃO: a reserva marca o número como escolhido; o site não recebe pagamentos nem verifica comprovantes.

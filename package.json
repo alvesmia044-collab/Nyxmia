@@ -1,0 +1,8 @@
+{
+  "name": "nyx-store-300-pontos-netlify",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "dependencies": { "@netlify/blobs": "^10.5.0" }
+}
